@@ -1,0 +1,524 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Jha | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #38bdf8;
+            margin-bottom: 25px;
+            object-fit: cover;
+            background: #1e293b;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero h2 {
+            color: #cbd5e1;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 700px;
+            margin: auto;
+            font-size: 18px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #38bdf8;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .secondary {
+            color: #38bdf8;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+            color: #38bdf8;
+        }
+
+        /* About */
+        .about {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 18px;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+
+        /* Skills */
+        .skills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill {
+            padding: 12px 20px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 25px;
+            color: #e2e8f0;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .stat h3 {
+            font-size: 35px;
+            color: #38bdf8;
+        }
+
+        .stat p {
+            color: #cbd5e1;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #cbd5e1;
+            margin: 10px;
+        }
+
+        .social-links {
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            color: #38bdf8;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #020617;
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            section {
+                padding: 70px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Abhishek<span>.</span></div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#coding">Coding</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <!-- Replace this with your photo -->
+            <img
+                src="https://via.placeholder.com/150"
+                alt="Abhishek Jha"
+                class="profile-img"
+            >
+
+            <h1>Hi, I'm <span>Abhishek Jha</span></h1>
+
+            <h2>Information Technology Student & Coder</h2>
+
+            <p>
+                B.E. Information Technology student at Thakur College of
+                Engineering and Technology. I enjoy competitive programming,
+                web development and building practical projects.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn primary">View Projects</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about">
+            <p>
+                I'm Abhishek Jha, a B.E. Information Technology student at
+                Thakur College of Engineering and Technology (TCET).
+                I am interested in coding, data structures and algorithms,
+                competitive programming and frontend development.
+            </p>
+
+            <br>
+
+            <p>
+                I regularly practice programming problems and participate
+                in coding contests. My goal is to continuously improve my
+                problem-solving skills and build useful real-world projects.
+            </p>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+        <h2 class="section-title">My <span>Education</span></h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>B.E. Information Technology</h3>
+                <p>
+                    Thakur College of Engineering and Technology
+                </p>
+                <p>
+                    Currently pursuing
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Academic Performance</h3>
+                <p>10th: 87.2%</p>
+                <p>12th: 71.17%</p>
+                <p>1st Semester: 9.18 CGPA</p>
+                <p>2nd Semester: 8.72 CGPA</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2 class="section-title">My <span>Skills</span></h2>
+
+        <div class="skills">
+            <div class="skill">Java</div>
+            <div class="skill">Data Structures</div>
+            <div class="skill">Algorithms</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Git</div>
+            <div class="skill">GitHub</div>
+            <div class="skill">Competitive Programming</div>
+            <div class="skill">Problem Solving</div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>EcoMine</h3>
+                <p>
+                    A frontend prototype for monitoring mining carbon
+                    footprint, methane emissions and net-zero progress.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Carbon Calculator</h3>
+                <p>
+                    Interactive calculator that estimates carbon footprint
+                    using diesel, electricity and coal inputs.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Net-Zero Simulator</h3>
+                <p>
+                    A web-based simulator showing how solar energy,
+                    EVs, afforestation and methane capture can reduce
+                    emissions.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Classroom Blast System</h3>
+                <p>
+                    A web-based classroom communication interface designed
+                    to demonstrate quick classroom notifications and alerts.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Coding -->
+    <section id="coding">
+        <h2 class="section-title">Competitive <span>Programming</span></h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>1484</h3>
+                <p>CodeChef Rating</p>
+            </div>
+
+            <div class="stat">
+                <h3>960</h3>
+                <p>Codeforces Rating</p>
+            </div>
+
+            <div class="stat">
+                <h3>100+</h3>
+                <p>CodeChef Problems</p>
+            </div>
+
+            <div class="stat">
+                <h3>7+</h3>
+                <p>Coding Contests</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Activities -->
+    <section>
+        <h2 class="section-title">Activities & <span>Experience</span></h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Shashtra Coding Club</h3>
+                <p>
+                    Technical Team member interested in coding,
+                    competitive programming and technical activities.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>TCET ACM SIGITE</h3>
+                <p>
+                    Student chapter activities and technical community
+                    participation.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Hackathons</h3>
+                <p>
+                    Participated in project-based competitions and worked
+                    on frontend solutions for real-world problems.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <div class="contact">
+            <p>Interested in coding, technology and collaborative projects?</p>
+            <p>Feel free to connect with me.</p>
+
+            <div class="social-links">
+                <!-- Add your actual links here -->
+                <a href="#" target="_blank">GitHub</a>
+                <a href="#" target="_blank">LinkedIn</a>
+                <a href="#" target="_blank">CodeChef</a>
+                <a href="#" target="_blank">Codeforces</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© <span id="year"></span> Abhishek Jha. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Automatically update copyright year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
+```
